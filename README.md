@@ -1,4 +1,4 @@
-# Calc-Desk Web V2.3
+# Calc-Desk Web 
 
 Calc-Desk is a calculator-first web application. Python is the primary calculation language; FastAPI exposes the calculation services. The browser uses HTML, CSS and a small amount of JavaScript for interaction and API requests.
 
