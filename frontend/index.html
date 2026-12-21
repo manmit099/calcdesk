@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a2028">
+  <title>Calc-Desk — Scientific calculator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="device">
+
+    <div class="topstrip">
+      <div class="brand">CALC<b>-DESK</b> <small>fx-PY</small></div>
+      <div class="solar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="connection" id="connection"><i></i><em>…</em></span>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Modes">
+      <button role="tab" class="tab active" data-tab="calc" aria-selected="true"><span class="tab-ico">fx</span><span class="tab-txt">CALC</span></button>
+      <button role="tab" class="tab" data-tab="finance" aria-selected="false"><span class="tab-ico">₹</span><span class="tab-txt">FIN</span></button>
+      <button role="tab" class="tab" data-tab="currency" aria-selected="false"><span class="tab-ico">⇄</span><span class="tab-txt">CUR</span></button>
+      <button role="tab" class="tab" data-tab="zones" aria-selected="false"><span class="tab-ico">◷</span><span class="tab-txt">TIME</span></button>
+    </nav>
+
+    <main class="content">
+
+      <!-- SCIENTIFIC CALCULATOR -->
+      <section class="panel active" id="panel-calc" role="tabpanel">
+        <div class="lcd">
+          <div class="lcd-meta"><span id="angleLabel">DEG</span><span id="sciStatus">Ready</span></div>
+          <input id="sciExpr" type="text" inputmode="none" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0" aria-label="Expression">
+          <div class="lcd-answer" id="sciAnswer" aria-live="polite">0</div>
+        </div>
+
+        <div class="keys" id="keys">
+          <button class="k mode" id="angleBtn" type="button">DEG</button>
+          <button class="k fn" data-i="asin(">sin⁻¹</button>
+          <button class="k fn" data-i="acos(">cos⁻¹</button>
+          <button class="k fn" data-i="atan(">tan⁻¹</button>
+          <button class="k clr" id="sciClear" type="button">AC</button>
+
+          <button class="k fn" data-i="sin(">sin</button>
+          <button class="k fn" data-i="cos(">cos</button>
+          <button class="k fn" data-i="tan(">tan</button>
+          <button class="k fn" data-i="exp(">eˣ</button>
+          <button class="k clr" id="sciBack" type="button">DEL</button>
+
+          <button class="k fn" data-i="log10(">log</button>
+          <button class="k fn" data-i="log(">ln</button>
+          <button class="k fn" data-i="sqrt(">√</button>
+          <button class="k fn" data-i="factorial(">n!</button>
+          <button class="k fn" data-i="abs(">|x|</button>
+
+          <button class="k fn" data-i="pi">π</button>
+          <button class="k fn" data-i="e">e</button>
+          <button class="k op" data-i="(">(</button>
+          <button class="k op" data-i=")">)</button>
+          <button class="k op" data-i="^">xʸ</button>
+
+          <button class="k num" data-i="7">7</button>
+          <button class="k num" data-i="8">8</button>
+          <button class="k num" data-i="9">9</button>
+          <button class="k op" data-i="/">÷</button>
+          <button class="k op" data-i="%">mod</button>
+
+          <button class="k num" data-i="4">4</button>
+          <button class="k num" data-i="5">5</button>
+          <button class="k num" data-i="6">6</button>
+          <button class="k op" data-i="*">×</button>
+          <button class="k fn" id="sciAns" type="button">Ans</button>
+
+          <button class="k num" data-i="1">1</button>
+          <button class="k num" data-i="2">2</button>
+          <button class="k num" data-i="3">3</button>
+          <button class="k op" data-i="-">−</button>
+          <button class="k eq" id="sciEq" type="button" style="grid-row:span 2">=</button>
+
+          <button class="k num" data-i="0" style="grid-column:span 2">0</button>
+          <button class="k num" data-i=".">.</button>
+          <button class="k op" data-i="+">+</button>
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="panel" id="panel-finance" role="tabpanel" hidden>
+        <div class="card result" id="finResult" aria-live="polite"><span class="label">FINANCE</span><p class="sub">Choose a mode, enter values, press =</p></div>
+        <div class="chips" id="finChips">
+          <button class="chip selected" data-fin="emi">EMI</button>
+          <button class="chip" data-fin="sip">SIP</button>
+          <button class="chip" data-fin="lump">COMPOUND</button>
+          <button class="chip" data-fin="gst">GST</button>
+        </div>
+        <form id="finForm" class="entry" novalidate>
+          <div class="entry-head"><b id="finTitle">EMI calculator</b><span id="finDesc">Estimate your monthly loan payment.</span></div>
+          <div id="finFields" class="fields"></div>
+          <button class="btn" type="submit">=</button>
+        </form>
+      </section>
+
+      <!-- CURRENCY -->
+      <section class="panel" id="panel-currency" role="tabpanel" hidden>
+        <div class="card result" id="curResult" aria-live="polite"><span class="label">CURRENCY</span><h2>—</h2><p class="sub">Uses current public or bundled showcase rates.</p></div>
+        <form id="curForm" class="entry" novalidate>
+          <label class="field"><span>Amount</span><input class="input big" id="curAmount" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+          <div class="pair">
+            <label class="field"><span>From</span><select class="input" id="curFrom"></select></label>
+            <button class="swap" id="curSwap" type="button" aria-label="Swap currencies">⇅</button>
+            <label class="field"><span>To</span><select class="input" id="curTo"></select></label>
+          </div>
+          <button class="btn" type="submit">=</button>
+          <p class="status" id="curStatus">Waiting for conversion</p>
+        </form>
+      </section>
+
+      <!-- TIME ZONES -->
+      <section class="panel" id="panel-zones" role="tabpanel" hidden>
+        <div class="card result" id="zoneResult" aria-live="polite"><span class="label">TIME ZONES</span><h2>—</h2><p class="sub">Choose zones, press =</p></div>
+        <form id="zoneForm" class="entry" novalidate>
+          <div class="fields">
+            <label class="field"><span>Date and time</span><input class="input" id="zoneDT" type="datetime-local" required></label>
+            <label class="field"><span>From</span><select class="input" id="zoneFrom"></select></label>
+            <button class="swap wide" id="zoneSwap" type="button" aria-label="Swap time zones">⇅ SWAP</button>
+            <label class="field"><span>To</span><select class="input" id="zoneTo"></select></label>
+          </div>
+          <button class="btn" type="submit">=</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
